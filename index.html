@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VOGEN（ヴォーゲン）｜津田沼のプライベートヘアサロン</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Noto+Sans+JP:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-base: #f8f6f2;
+      --bg-surface: #ffffff;
+      --bg-sand: #efeae1;
+      --ink-main: #22201e;
+      --ink-muted: #6b655e;
+      --accent-wood: #9c7a54;
+      --accent-dark: #1d1b19;
+      --border: rgba(34, 32, 30, 0.1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Noto Sans JP", sans-serif;
+      background-color: var(--bg-base);
+      color: var(--ink-main);
+      line-height: 1.85;
+      font-weight: 400;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .en {
+      font-family: "Cormorant Garamond", serif;
+      letter-spacing: 0.14em;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 0 22px;
+    }
+
+    /* Demo Banner */
+    .demo-banner {
+      background: #22201e;
+      color: #e8e2d9;
+      font-size: 11.5px;
+      text-align: center;
+      padding: 7px 14px;
+      letter-spacing: 0.03em;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(248, 246, 242, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 68px;
+    }
+
+    .brand {
+      font-family: "Cormorant Garamond", serif;
+      font-size: 26px;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      color: var(--ink-main);
+      text-decoration: none;
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+    }
+
+    nav {
+      display: flex;
+      gap: 20px;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: var(--ink-muted);
+      font-size: 12.5px;
+      letter-spacing: 0.08em;
+      transition: color 0.2s;
+    }
+
+    nav a:hover {
+      color: var(--ink-main);
+    }
+
+    .nav-cta {
+      background: var(--accent-dark);
+      color: #fff;
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 500;
+      padding: 9px 16px;
+      border-radius: 4px;
+      letter-spacing: 0.06em;
+      transition: opacity 0.2s;
+    }
+
+    .nav-cta:hover {
+      opacity: 0.85;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 44px 0 76px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.05fr;
+      gap: 40px;
+      align-items: center;
+    }
+
+    .hero-label {
+      display: inline-block;
+      font-size: 12px;
+      color: var(--accent-wood);
+      letter-spacing: 0.2em;
+      margin-bottom: 14px;
+      font-weight: 600;
+    }
+
+    .hero h1 {
+      font-size: clamp(28px, 4.5vw, 42px);
+      font-weight: 500;
+      line-height: 1.45;
+      letter-spacing: 0.06em;
+      margin-bottom: 18px;
+    }
+
+    .hero p {
+      font-size: 14.5px;
+      color: var(--ink-muted);
+      margin-bottom: 28px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 13px 24px;
+      border-radius: 4px;
+      font-size: 13.5px;
+      font-weight: 500;
+      text-decoration: none;
+      letter-spacing: 0.05em;
+      transition: all 0.2s ease;
+    }
+
+    .btn-primary {
+      background: var(--accent-dark);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background: #383430;
+    }
+
+    .btn-outline {
+      border: 1px solid rgba(34, 32, 30, 0.3);
+      color: var(--ink-main);
+      background: transparent;
+    }
+
+    .btn-outline:hover {
+      border-color: var(--ink-main);
+      background: rgba(34, 32, 30, 0.04);
+    }
+
+    .hero-visual {
+      position: relative;
+    }
+
+    .hero-img {
+      width: 100%;
+      height: 440px;
+      object-fit: cover;
+      border-radius: 10px;
+      box-shadow: 0 18px 40px rgba(34, 32, 30, 0.1);
+    }
+
+    .hero-badge {
+      position: absolute;
+      bottom: -16px;
+      left: 20px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      padding: 12px 18px;
+      border-radius: 6px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.06);
+      font-size: 12px;
+      color: var(--ink-muted);
+    }
+
+    .hero-badge strong {
+      display: block;
+      color: var(--ink-main);
+      font-size: 13.5px;
+    }
+
+    /* Section common */
+    section {
+      padding: 80px 0;
+    }
+
+    .section-head {
+      text-align: center;
+      margin-bottom: 44px;
+    }
+
+    .section-head .en {
+      display: block;
+      font-size: 14px;
+      color: var(--accent-wood);
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .section-head h2 {
+      font-size: clamp(22px, 3.5vw, 28px);
+      font-weight: 500;
+      letter-spacing: 0.08em;
+    }
+
+    /* Concept */
+    .concept-band {
+      background: var(--bg-sand);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 22px;
+    }
+
+    .card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 28px 24px;
+    }
+
+    .card-num {
+      font-family: "Cormorant Garamond", serif;
+      font-size: 15px;
+      color: var(--accent-wood);
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      margin-bottom: 8px;
+    }
+
+    .card h3 {
+      font-size: 17px;
+      font-weight: 500;
+      margin-bottom: 10px;
+      letter-spacing: 0.04em;
+    }
+
+    .card p {
+      font-size: 13.5px;
+      color: var(--ink-muted);
+    }
+
+    /* Menu */
+    .menu-wrap {
+      max-width: 780px;
+      margin: 0 auto;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 34px 32px;
+    }
+
+    .menu-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 16px;
+      padding: 16px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .menu-row:last-of-type {
+      border-bottom: none;
+    }
+
+    .menu-title {
+      font-size: 15px;
+      font-weight: 500;
+    }
+
+    .menu-sub {
+      font-size: 12.5px;
+      color: var(--ink-muted);
+      margin-top: 3px;
+    }
+
+    .menu-price {
+      font-family: "Cormorant Garamond", serif;
+      font-size: 18px;
+      font-weight: 600;
+      white-space: nowrap;
+      color: var(--ink-main);
+    }
+
+    .menu-footer {
+      margin-top: 24px;
+      padding-top: 20px;
+      border-top: 1px dashed var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .menu-note {
+      font-size: 12px;
+      color: var(--ink-muted);
+    }
+
+    /* Info & Access */
+    .access-section {
+      background: var(--bg-sand);
+      border-top: 1px solid var(--border);
+    }
+
+    .access-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 28px;
+    }
+
+    .info-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 28px;
+    }
+
+    .info-card h3 {
+      font-size: 17px;
+      font-weight: 500;
+      margin-bottom: 16px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+      letter-spacing: 0.06em;
+    }
+
+    dl {
+      font-size: 13.5px;
+    }
+
+    dt {
+      font-weight: 500;
+      color: var(--accent-wood);
+      margin-top: 12px;
+      font-size: 12.5px;
+    }
+
+    dt:first-child {
+      margin-top: 0;
+    }
+
+    dd {
+      color: var(--ink-main);
+    }
+
+    dd a {
+      color: var(--ink-main);
+      text-decoration: underline;
+    }
+
+    .map-frame {
+      width: 100%;
+      height: 250px;
+      border: 0;
+      border-radius: 6px;
+      margin-bottom: 16px;
+    }
+
+    .map-btns {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .btn-sm {
+      padding: 10px 16px;
+      font-size: 12.5px;
+      border-radius: 4px;
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    /* Footer */
+    footer {
+      background: #1d1b19;
+      color: rgba(255, 255, 255, 0.72);
+      padding: 40px 0;
+      font-size: 12.5px;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .footer-brand {
+      font-family: "Cormorant Garamond", serif;
+      font-size: 22px;
+      letter-spacing: 0.2em;
+      color: #fff;
+    }
+
+    footer a {
+      color: #d9c3a9;
+      text-decoration: none;
+    }
+
+    @media (max-width: 780px) {
+      .hero-grid,
+      .access-grid {
+        grid-template-columns: 1fr;
+      }
+      .hero-img {
+        height: 310px;
+      }
+      nav {
+        display: none;
+      }
+      .menu-wrap {
+        padding: 24px 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="demo-banner">
+    ※Webサイト制作のご提案用に作成したサンプルページです（写真・メニュー価格は仮サンプルです）。
+  </div>
+
+  <header>
+    <div class="container nav-wrap">
+      <a href="#" class="brand">VOGEN</a>
+      <div class="nav-right">
+        <nav>
+          <a href="#concept">CONCEPT</a>
+          <a href="#menu">MENU</a>
+          <a href="#access">ACCESS</a>
+        </nav>
+        <a href="https://beauty.hotpepper.jp/" target="_blank" rel="noopener noreferrer" class="nav-cta">WEB予約</a>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <span class="hero-label en">TSUDANUMA PRIVATE HAIR SALON</span>
+        <h1>日常を少し離れる、<br>半地下の隠れ家サロン。</h1>
+        <p>
+          木の温もりと柔らかな光が心地よい落ち着いた空間で、一人ひとりの骨格や髪質に寄り添うヘアデザインと眉カットをご提案します。
+        </p>
+        <div class="hero-actions">
+          <a href="https://beauty.hotpepper.jp/" target="_blank" rel="noopener noreferrer" class="btn btn-primary">空き状況・WEB予約はこちら</a>
+          <a href="tel:0474118115" class="btn btn-outline">TEL 047-411-8115</a>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <img
+          class="hero-img"
+          src="https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=1000&q=80"
+          alt="VOGEN サロンイメージ"
+        />
+        <div class="hero-badge">
+          <strong>津田沼駅エリア・半地下のプライベート空間</strong>
+          <span>髪質改善・似合わせカット・眉カット対応</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="concept" class="concept-band">
+    <div class="container">
+      <div class="section-head">
+        <span class="en">CONCEPT</span>
+        <h2>VOGEN が大切にしていること</h2>
+      </div>
+      <div class="grid-3">
+        <div class="card">
+          <div class="card-num">01 / SPACE</div>
+          <h3>半地下の落ち着いた隠れ家空間</h3>
+          <p>
+            周囲の視線や喧騒を忘れられる穏やかな店内。木の質感とナチュラルな照明に包まれ、リラックスして施術を受けられます。
+          </p>
+        </div>
+        <div class="card">
+          <div class="card-num">02 / DESIGN</div>
+          <h3>骨格・雰囲気に馴染む似合わせ</h3>
+          <p>
+            丁寧なカウンセリングをもとに、再現性の高いカットや透明感カラーなど、毎日のスタイリングが楽しくなるスタイルを形にします。
+          </p>
+        </div>
+        <div class="card">
+          <div class="card-num">03 / TOTAL BALANCE</div>
+          <h3>印象を整える眉カットメニュー</h3>
+          <p>
+            ヘアスタイルだけでなくお顔全体のバランスを引き立てる眉カットも好評。細部まで整った洗練された印象へ導きます。
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="menu">
+    <div class="container">
+      <div class="section-head">
+        <span class="en">MENU &amp; PRICE</span>
+        <h2>メニュー目安（サンプル）</h2>
+      </div>
+      <div class="menu-wrap">
+        <div class="menu-row">
+          <div>
+            <div class="menu-title">デザインカット</div>
+            <div class="menu-sub">骨格や髪質に合わせた似合わせカット・シャンプー・ブロー込</div>
+          </div>
+          <div class="menu-price">¥5,500〜（仮）</div>
+        </div>
+        <div class="menu-row">
+          <div>
+            <div class="menu-title">カット ＋ 透明感カラー</div>
+            <div class="menu-sub">肌馴染みと艶感を重視したオーダーメイドカラー</div>
+          </div>
+          <div class="menu-price">¥11,000〜（仮）</div>
+        </div>
+        <div class="menu-row">
+          <div>
+            <div class="menu-title">髪質改善トリートメント</div>
+            <div class="menu-sub">髪の芯から潤いを与え、指通りのよい艶髪へ整えます</div>
+          </div>
+          <div class="menu-price">¥4,400〜（仮）</div>
+        </div>
+        <div class="menu-row">
+          <div>
+            <div class="menu-title">似合わせ眉カット</div>
+            <div class="menu-sub">ヘアスタイルに合わせて自然な立体感と清潔感を演出</div>
+          </div>
+          <div class="menu-price">¥1,650〜（仮）</div>
+        </div>
+
+        <div class="menu-footer">
+          <span class="menu-note">※正式なクーポン・料金表は実際のメニュー内容に合わせて差し替え可能です。</span>
+          <a href="https://beauty.hotpepper.jp/" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">Hot Pepper Beauty でクーポンを見る</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="access" class="access-section">
+    <div class="container">
+      <div class="section-head">
+        <span class="en">SALON INFO &amp; ACCESS</span>
+        <h2>店舗情報・アクセス</h2>
+      </div>
+      <div class="access-grid">
+        <div class="info-card">
+          <h3>サロン概要</h3>
+          <dl>
+            <dt>サロン名</dt>
+            <dd>VOGEN（ヴォーゲン）</dd>
+            <dt>住所</dt>
+            <dd>〒275-0026 千葉県習志野市谷津7丁目7-51 アーバン津田沼 地下102</dd>
+            <dt>営業時間</dt>
+            <dd>10:00〜（詳細・定休日は予約ページにてご確認ください）</dd>
+            <dt>お電話</dt>
+            <dd><a href="tel:0474118115">047-411-8115</a></dd>
+            <dt>WEB予約</dt>
+            <dd>Hot Pepper Beauty より24時間受付中</dd>
+          </dl>
+        </div>
+
+        <div class="info-card">
+          <h3>アクセスマップ</h3>
+          <iframe
+            class="map-frame"
+            src="https://maps.google.com/maps?q=千葉県習志野市谷津7丁目7-51+アーバン津田沼+VOGEN&t=&z=16&ie=UTF8&iwloc=&output=embed"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            title="VOGEN アクセスマップ">
+          </iframe>
+          <div class="map-btns">
+            <a
+              href="https://www.google.com/maps/search/?api=1&query=千葉県習志野市谷津7丁目7-51+アーバン津田沼+VOGEN"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn-primary btn-sm"
+            >Googleマップで経路を見る</a>
+            <a
+              href="https://beauty.hotpepper.jp/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn-outline btn-sm"
+            >WEB予約ページへ</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container footer-inner">
+      <div>
+        <div class="footer-brand">VOGEN</div>
+        <div>〒275-0026 千葉県習志野市谷津7丁目7-51 アーバン津田沼 地下102</div>
+      </div>
+      <div><a href="#">PAGE TOP ↑</a></div>
+    </div>
+  </footer>
+</body>
+</html>
